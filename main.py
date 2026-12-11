@@ -17,6 +17,9 @@ LINE = (
 
 assert 1 <= len(LINE) <= 140, f"line is {len(LINE)} characters"
 assert "\n" not in LINE, "entry must be a single line"
+# Scorer validity: not only white space, and no links (RULES.txt).
+assert LINE.strip(), "entry must not be only white space"
+assert "http" not in LINE.lower() and "www." not in LINE.lower(), "no links allowed"
 
 
 def main() -> None:
